@@ -90,6 +90,14 @@ export function Flash({ saved, error }: { saved?: string; error?: string }) {
       "role-updated": "User role updated.",
       "image-uploaded": "Image uploaded.",
       "image-deleted": "Image deleted from the database and Storage.",
+      "chain-created": "Prompt chain created.",
+      "chain-updated": "Prompt chain saved.",
+      "chain-deleted": "Prompt chain deleted.",
+      "step-created": "Step added.",
+      "step-updated": "Step saved.",
+      "step-deleted": "Step deleted.",
+      "step-moved": "Step moved.",
+      "mix-updated": "Term mix saved.",
     };
     const message = messages[saved] ?? "Saved.";
     return <p className="flash ok">{message}</p>;

@@ -17,8 +17,6 @@ const SECTIONS = [
     title: "Prompts",
     links: [
       ["/admin/data/prompt-chains", "Prompt chains"],
-      ["/admin/data/prompt-chain-steps", "Chain steps"],
-      ["/admin/data/prompt-chain-mix", "Chain mix"],
       ["/admin/data/terms", "Terms"],
       ["/admin/data/generation-examples", "Generation examples"],
     ],

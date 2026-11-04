@@ -283,3 +283,42 @@ ul.plain { list-style: none; padding: 0; margin: 0; display: flex; flex-directio
 .daily-chart-tooltip strong { font-size: 17px; line-height: 1.1; }
 .daily-chart-tooltip span { font-size: 11px; color: var(--muted); font-weight: 700; }
 .daily-chart-tooltip small { margin-top: 2px; font-size: 9px; color: var(--muted); }
+
+/* ---------- prompt chains & generation requests ---------- */
+.chain-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.chain-grid > .panel { margin: 0; }
+.chain-card { display: flex; flex-direction: column; gap: 10px; color: var(--text); }
+.chain-card:hover { border-color: var(--accent); color: var(--text); }
+.chain-card p { margin: 0; }
+.chain-facts { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.step-names { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; }
+.term-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 3px 9px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); }
+
+.step-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+.step-card { gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.step-card.new-step { border-style: dashed; background: transparent; }
+.step-head { display: flex; align-items: center; gap: 10px; }
+.step-head input[name="name"] { font-weight: 600; }
+.step-num {
+  display: inline-grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border-radius: 99px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font-weight: 700; font-size: 13px;
+}
+.weight-input { width: 84px; }
+
+.prompt-block {
+  margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--surface-2);
+  font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+  max-height: 480px; overflow-y: auto;
+}
+.response { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--border); }
+.response:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.response-text { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.response details summary, details.panel > summary { cursor: pointer; color: var(--muted); }
+details.panel[open] > summary { margin-bottom: 12px; }
+.facts-list { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; margin: 0; }
+.facts-list dt { color: var(--muted); }
+.facts-list dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.row-link { display: block; color: var(--text); }
+.row-link:hover { color: var(--text); }
+.row-link:hover .caption-text { text-decoration: underline; }

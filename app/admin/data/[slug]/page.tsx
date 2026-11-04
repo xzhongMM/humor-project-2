@@ -6,6 +6,17 @@ import { listAdminRecords } from "@/lib/admin-records";
 import { fmtDateTime, pageNum } from "@/lib/format";
 import { Flash, PageHeader, Pagination, RawRow } from "@/components/ui";
 
+// UUID columns that have their own admin page, so the list can link instead of showing a bare ID.
+const LINKS: Record<string, (id: string) => string> = {
+  request_id: (id) => `/admin/data/generation-requests/${id}`,
+  chain_id: (id) => `/admin/data/prompt-chains/${id}`,
+  meme_id: (id) => `/admin/memes/${id}`,
+  user_id: (id) => `/admin/users/${id}`,
+  added_by: (id) => `/admin/users/${id}`,
+  model_id: (id) => `/admin/data/llm-models/${id}`,
+  provider_id: (id) => `/admin/data/llm-providers/${id}`,
+};
+
 export default async function AdminDataPage({
   params,
   searchParams,
@@ -42,13 +53,14 @@ export default async function AdminDataPage({
             {rows.map((row) => (
               <tr key={String(row.id)}>
                 <td className="mono small">
-                  {area.mode === "read" ? String(row.id).slice(0, 8) : <Link href={`/admin/data/${slug}/${String(row.id)}`}>{String(row.id).slice(0, 8)}</Link>}
+                  <Link href={`/admin/data/${slug}/${String(row.id)}`}>{String(row.id).slice(0, 8)}</Link>
                 </td>
                 {visibleColumns.map((field) => {
                   const value = row[field.name];
                   let rendered: React.ReactNode = String(value ?? "—");
                   if (field.type === "date") rendered = fmtDateTime(typeof value === "string" ? value : null);
                   if (field.type === "boolean") rendered = value ? <span className="badge">yes</span> : <span className="muted small">no</span>;
+                  if (field.type === "uuid" && typeof value === "string" && LINKS[field.name]) rendered = <Link className="mono" href={LINKS[field.name](value)}>{value.slice(0, 8)}</Link>;
                   if (typeof value === "object" && value !== null) rendered = <span className="mono small">{JSON.stringify(value).slice(0, 80)}</span>;
                   return <td key={field.name} className="small">{rendered}</td>;
                 })}
