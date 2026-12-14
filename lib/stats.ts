@@ -93,8 +93,8 @@ export function computeStats(
     .sort((a, b) => b.wilson - a.wilson || b.total - a.total)
     .slice(0, 6);
   const hallOfShame = scores
-    .filter((s) => s.total >= 3)
-    .sort((a, b) => a.wilson - b.wilson || b.down - a.down)
+    .filter((s) => s.down > 0)
+    .sort((a, b) => b.down - a.down || a.up - b.up)
     .slice(0, 3);
   const divisive = scores
     .filter((s) => s.controversy > 0 && s.total >= 4)

@@ -132,12 +132,12 @@ export default async function Overview() {
         </div>
       </section>
 
-      {/* brevity */}
+      {/* caption length */}
       <section className="grid-2-1">
         <div className="panel">
           <div className="panel-head">
-            <h2>Does brevity win?</h2>
-            <span className="muted small">upvote share by caption length (words)</span>
+            <h2>Caption length vs. upvote share</h2>
+            <span className="muted small">Upvote share grouped by caption word count</span>
           </div>
           <LengthChart buckets={s.buckets} />
           {brevityInsight && <p className="insight">{brevityInsight}</p>}
@@ -156,39 +156,8 @@ export default async function Overview() {
                 </div>
               </li>
             ))}
+            {s.hallOfShame.length === 0 && <p className="muted small">No captions have downvotes.</p>}
           </ol>
-        </div>
-      </section>
-
-      {/* memes */}
-      <section className="grid-2">
-        <div className="panel">
-          <h2>Most-captioned memes</h2>
-          <div className="meme-grid">
-            {s.mostCaptioned.map((m) => (
-              <figure key={m.meme.id}>
-                <Thumb url={m.meme.imageUrl} size={120} />
-                <figcaption className="small">
-                  <b>{fmtInt(m.captions)}</b> captions · {m.votes ? fmtPct(m.approval) : "—"} up
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-        <div className="panel">
-          <h2>Funniest templates</h2>
-          <p className="muted small">Memes whose captions do best on average (at least 10 votes).</p>
-          <div className="meme-grid">
-            {s.funniestMemes.map((m) => (
-              <figure key={m.meme.id}>
-                <Thumb url={m.meme.imageUrl} size={120} />
-                <figcaption className="small">
-                  <b>{fmtPct(m.approval)}</b> up · {fmtInt(m.votes)} votes
-                </figcaption>
-              </figure>
-            ))}
-            {s.funniestMemes.length === 0 && <p className="muted">Not enough votes yet.</p>}
-          </div>
         </div>
       </section>
 
